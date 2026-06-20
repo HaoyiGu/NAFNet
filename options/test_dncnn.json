@@ -1,0 +1,21 @@
+{
+  "model_name": "dncnn50",
+  "model_path": "denoising/dncnn50/models/890000_G.pth",
+  "net_type": "dncnn",
+  "in_nc": 1,
+  "out_nc": 1,
+  "nc": 64,
+  "nb": 17,
+  "act_mode": "BR",
+  "merge_bn": true,
+  "merge_bn_startpoint": 400000,
+  "testset_name": "set12",
+  "testset_names": "set12,bsd68,urban100",
+  "noise_level_img": 50,
+  "x8": false,
+  "show_img": false,
+  "model_pool": "model_zoo",
+  "testsets": "testsets",
+  "results": "results",
+  "need_degradation": true
+}

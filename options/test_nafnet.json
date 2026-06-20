@@ -1,0 +1,30 @@
+{
+  "model_name": "nafnet50no_s40_64",
+  "model_path": "denoising/nafnet50no_s40_64/models/800000_G.pth",
+  //s4c4:745k, sc:800k, s_c: 800k,  cs:785k,  c_s:805k , s2c2: 750k
+  //64_1_3: 785k, 64_3_1: 800k, 64_3131: 800k, 64_3113: 795k, 32_3131: 720k 
+  // group2: 840k, low32: 815k, low48: 775k,  s40_64: 845k
+  "net_type": "nafnet",
+  "mode": "S_C",
+  "nb_s": 40,
+  "nb_c": 0,
+  "nc": 64,
+  "DW_Expand": 2,
+  "FFN_Expand": 2,
+  "drop_out_rate": 0.0,
+  "n_dw3": 64,
+  "dw_pattern": "1_3",
+  "dwconv_type": "default",
+  "dw_dilation": 1,
+  "group_pw": 1,
+  "use_low": false,
+  "low_rank": 32,
+  "testset_name": "set12",
+  "noise_level_img": 50,
+  "x8": false,
+  "show_img": false,
+  "model_pool": "model_zoo",
+  "testsets": "testsets",
+  "results": "results",
+  "need_degradation": true
+}

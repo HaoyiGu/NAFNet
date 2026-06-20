@@ -58,11 +58,28 @@ class ModelBase():
         pass
 
     def update_learning_rate(self, n):
+        warmup_steps = 0
+        if hasattr(self, 'opt') and 'train' in self.opt:
+            warmup_steps = self.opt['train'].get('G_warmup_steps', 0) or 0
+
+        if not hasattr(self, '_base_lrs') and hasattr(self, 'G_optimizer'):
+            self._base_lrs = [group['lr'] for group in self.G_optimizer.param_groups]
+
+        if warmup_steps > 0 and n <= warmup_steps and hasattr(self, 'G_optimizer'):
+            warmup_scale = float(n) / float(warmup_steps)
+            for group, base_lr in zip(self.G_optimizer.param_groups, self._base_lrs):
+                group['lr'] = base_lr * warmup_scale
+            return
+
+        scheduler_step = n - warmup_steps if warmup_steps > 0 else n
+        scheduler_step = max(0, scheduler_step)
         for scheduler in self.schedulers:
-            scheduler.step(n)
+            scheduler.step(scheduler_step)
 
     def current_learning_rate(self):
-        return self.schedulers[0].get_lr()[0]
+        if hasattr(self, 'G_optimizer'):
+            return self.G_optimizer.param_groups[0]['lr']
+        return self.schedulers[0].get_last_lr()[0]
 
     def requires_grad(self, model, flag=True):
         for p in model.parameters():

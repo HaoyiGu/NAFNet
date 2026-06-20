@@ -6,7 +6,7 @@
   , "scale": 1       // broadcast to "netG" if SISR
   , "n_channels": 3  // broadcast to "datasets", 1 for grayscale, 3 for color
   , "sigma": [0, 50]      // 15, 25, 50 for DnCNN | [0, 75] for FFDNet and FDnCNN
-  , "sigma_test": 25 // 15, 25, 50 for DnCNN and ffdnet
+  , "sigma_test": 50 // 15, 25, 50 for DnCNN and ffdnet
 
   , "path": {
     "root": "denoising"            // "denoising" | "superresolution"
@@ -17,7 +17,7 @@
     "train": {
       "name": "train_dataset"           // just name
       , "dataset_type": "fdncnn"         // "dncnn" | "dnpatch" for dncnn,  | "fdncnn" | "ffdnet" | "sr" | "srmd" | "dpsr" | "plain" | "plainpatch"
-      , "dataroot_H": "trainsets/trainH"// path of H training dataset
+      , "dataroot_H": "trainsets/trainH/DIV2K_train_HR"  // path of H training dataset
       , "dataroot_L": null              // path of L training dataset
       , "H_size": 128                    // patch size 40 | 64 | 96 | 128 | 192
       , "dataloader_shuffle": true

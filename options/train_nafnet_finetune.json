@@ -1,0 +1,79 @@
+{
+  "task": "nafnet50no_sc_bottom64_ft",
+  "model": "plain",
+  "gpu_ids": [0],
+  "scale": 1,
+  "n_channels": 1,
+  "merge_bn": false,
+  "path": {
+    "root": "denoising",
+    "pretrained_netG": "/home/neogu/KAIR/results/masked_dw_init/800000_G/bottomk_init.pth",
+    "pretrained_optimizerG": null
+  },
+  "datasets": {
+    "train": {
+      "name": "train_dataset",
+      "dataset_type": "dncnn",
+      "dataroot_H": "trainsets/trainH",
+      "dataroot_L": null,
+      "H_size": 64,
+      "sigma": 50,
+      "sigma_test": 50,
+      "dataloader_shuffle": true,
+      "dataloader_num_workers": 12,
+      "dataloader_batch_size": 64
+    },
+    "test": {
+      "name": "test_dataset",
+      "dataset_type": "dncnn",
+      "dataroot_H": "testsets/set12",
+      "dataroot_L": null,
+      "sigma": 50,
+      "sigma_test": 50
+    }
+  },
+  "netG": {
+    "net_type": "nafnet",
+    "in_nc": 1,
+    "out_nc": 1,
+    "nc": 64,
+    "nb_s": 20,
+    "nb_c": 20,
+    "mode": "SC",
+    "DW_Expand": 2,
+    "FFN_Expand": 2,
+    "drop_out_rate": 0,
+    "n_dw3": 128,
+    "dw_pattern": "3_1",
+    "dwconv_type": "default",
+    "dw_dilation": 1,
+    "group_pw": 1,
+    "use_low": false,
+    "low_rank": null,
+    "init_type": "kaiming_normal",
+    "init_bn_type": "uniform",
+    "init_gain": 0.2
+  },
+  "train": {
+    "G_lossfn_type": "l1",
+    "G_lossfn_weight": 1,
+    "G_optimizer_type": "adam",
+    "G_optimizer_lr": 2e-5,
+    "G_optimizer_betas": [0.9, 0.9],
+    "G_optimizer_wd": 0,
+    "G_optimizer_clipgrad": null,
+    "G_optimizer_reuse": false,
+    "G_scheduler_type": "CosineAnnealingLR",
+    "G_scheduler_T_max": 97000,
+    "G_scheduler_eta_min": 1e-6,
+    "G_warmup_steps": 3000,
+    "G_regularizer_orthstep": null,
+    "G_regularizer_clipstep": null,
+    "G_param_strict": true,
+    "checkpoint_test": 5000,
+    "checkpoint_save": 5000,
+    "checkpoint_print": 200,
+    "manual_seed": 0,
+    "E_decay": 0
+  }
+}

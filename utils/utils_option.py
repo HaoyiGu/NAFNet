@@ -131,6 +131,10 @@ def parse(opt_path, is_train=True):
         opt['train']['G_optimizer_wd'] = 0
     if 'G_optimizer_reuse' not in opt['train']:
         opt['train']['G_optimizer_reuse'] = False
+    if 'G_warmup_steps' not in opt['train']:
+        opt['train']['G_warmup_steps'] = 0
+    if 'G_scheduler_eta_min' not in opt['train']:
+        opt['train']['G_scheduler_eta_min'] = 0
     if 'netD' in opt and 'D_optimizer_reuse' not in opt['train']:
         opt['train']['D_optimizer_reuse'] = False
 

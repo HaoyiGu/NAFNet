@@ -119,7 +119,7 @@ class ModelPlain(ModelBase):
             raise NotImplementedError
 
     # ----------------------------------------
-    # define scheduler, only "MultiStepLR"
+    # define scheduler
     # ----------------------------------------
     def define_scheduler(self):
         if self.opt_train['G_scheduler_type'] == 'MultiStepLR':
@@ -127,6 +127,12 @@ class ModelPlain(ModelBase):
                                                             self.opt_train['G_scheduler_milestones'],
                                                             self.opt_train['G_scheduler_gamma']
                                                             ))
+        elif self.opt_train['G_scheduler_type'] == 'CosineAnnealingLR':
+            self.schedulers.append(lr_scheduler.CosineAnnealingLR(
+                self.G_optimizer,
+                T_max=self.opt_train['G_scheduler_T_max'],
+                eta_min=self.opt_train['G_scheduler_eta_min'],
+            ))
         elif self.opt_train['G_scheduler_type'] == 'CosineAnnealingWarmRestarts':
             self.schedulers.append(lr_scheduler.CosineAnnealingWarmRestarts(self.G_optimizer,
                                                             self.opt_train['G_scheduler_periods'],

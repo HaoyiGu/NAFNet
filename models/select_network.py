@@ -56,6 +56,48 @@ def define_G(opt):
                    act_mode=opt_net['act_mode'])
 
     # ----------------------------------------
+    # NAFNet
+    # ----------------------------------------
+    elif net_type == 'nafnet':
+        from models.network_nafnet import NAFNet as net
+        netG = net(in_nc=opt_net['in_nc'],
+                   out_nc=opt_net['out_nc'],
+                   nc=opt_net['nc'],
+                   nb_s=opt_net.get('nb_s', 20),
+                   nb_c=opt_net.get('nb_c', 20),
+                   mode=opt_net.get('mode', 'SC'),
+                   n_dw3=opt_net.get('n_dw3', None),
+                   dw_pattern=opt_net.get('dw_pattern', None),
+                   dwconv_type=opt_net.get('dwconv_type', 'default'),
+                   dw_dilation=opt_net.get('dw_dilation', 1),
+                   group_pw=opt_net.get('group_pw', 1),
+                   use_low=opt_net.get('use_low', False),
+                   low_rank=opt_net.get('low_rank', None),
+                   DW_Expand=opt_net.get('DW_Expand', 2),
+                   FFN_Expand=opt_net.get('FFN_Expand', 2),
+                   drop_out_rate=opt_net.get('drop_out_rate', 0.))
+    
+    elif net_type == 'nafnet_r':
+        from models.network_nafnet_r import NAFNet as net
+        netG = net(in_nc=opt_net['in_nc'],
+                   out_nc=opt_net['out_nc'],
+                   nc=opt_net['nc'],
+                   nb_s=opt_net.get('nb_s', 20),
+                   nb_c=opt_net.get('nb_c', 20),
+                   mode=opt_net.get('mode', 'SC'),
+                   n_dw3=opt_net.get('n_dw3', None),
+                   dw_pattern=opt_net.get('dw_pattern', None),
+                   dwconv_type=opt_net.get('dwconv_type', 'default'),
+                   dw_dilation=opt_net.get('dw_dilation', 1),
+                   group_pw=opt_net.get('group_pw', 1),
+                   use_low=opt_net.get('use_low', False),
+                   low_rank=opt_net.get('low_rank', None),
+                   res_size=opt_net.get('res_size', 4),
+                   DW_Expand=opt_net.get('DW_Expand', 2),
+                   FFN_Expand=opt_net.get('FFN_Expand', 2),
+                   drop_out_rate=opt_net.get('drop_out_rate', 0.))
+
+    # ----------------------------------------
     # others
     # ----------------------------------------
 

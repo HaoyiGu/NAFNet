@@ -68,7 +68,7 @@ class DnCNN(nn.Module):
 
     def forward(self, x):
         n = self.model(x)
-        return x-n
+        return n
 
 
 # --------------------------------------------

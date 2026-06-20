@@ -1,0 +1,81 @@
+{
+  "task": "nafnet25_s_c_no_res2",
+  "model": "plain",
+  "gpu_ids": [0],
+  "scale": 1,
+  "n_channels": 1,
+  "merge_bn": false,
+  "path": {
+    "root": "denoising",
+    "pretrained_netG": "denoising/nafnet25_s_c_no_res8/models/25000_G.pth"
+  },
+  "datasets": {
+    "train": {
+      "name": "train_dataset",
+      "dataset_type": "dncnn",
+      "dataroot_H": "trainsets/trainH",
+      "dataroot_L": null,
+      "H_size": 64,
+      "sigma": 25,
+      "sigma_test": 25,
+      "dataloader_shuffle": true,
+      "dataloader_num_workers": 4,
+      "dataloader_batch_size": 16
+    },
+    "test": {
+      "name": "test_dataset",
+      "dataset_type": "dncnn",
+      "dataroot_H": "testsets/set12",
+      "dataroot_L": null,
+      "sigma": 25,
+      "sigma_test": 25
+    }
+  },
+  "netG": {
+    "net_type": "nafnet_r",
+    "in_nc": 1,
+    "out_nc": 1,
+    "nc": 64,
+    "nb_s": 40,
+    "nb_c": 0,
+    "mode": "S_C",
+    "DW_Expand": 2,
+    "FFN_Expand": 2,
+    "drop_out_rate": 0,
+    "n_dw3": 128,
+    "dw_pattern": "3_1",
+    "dwconv_type": "default",
+    "dw_dilation": 1,
+    "group_pw": 1,
+    "use_low": false,
+    "low_rank": null,
+    "res_size": 2,
+    "init_type":"kaiming_normal",
+    "init_bn_type": "uniform",
+    "init_gain": 0.2
+  },
+  "train": {
+    "G_lossfn_type": "l1",
+    "G_lossfn_weight": 1,
+    "G_optimizer_type": "adam",
+    "G_optimizer_lr": 0.0002,
+    "G_optimizer_betas": [
+      0.9,
+      0.9
+    ],
+    "G_optimizer_clipgrad": null,
+    "G_scheduler_type": "MultiStepLR",
+    "G_scheduler_milestones": [
+      200000,
+      400000,
+      600000,
+      800000
+    ],
+    "G_scheduler_gamma": 0.5,
+    "G_regularizer_orthstep": null,
+    "G_regularizer_clipstep": null,
+    "checkpoint_test": 5000,
+    "checkpoint_save": 5000,
+    "checkpoint_print": 200
+  }
+}
